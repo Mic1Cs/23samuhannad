@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Day 93 – Muhannad Alosaimi | اليوم الوطني السعودي</title>
+  <meta name="application-name" content="National Day 93 – Muhannad Alosaimi | اليوم الوطني السعودي">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Tajawal", sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      background: url('diriyah.jpg') center/cover no-repeat fixed;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      z-index: 0;
+    }
+    header {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 2;
+      text-align: left;
+    }
+    header h1 {
+      font-size: 26px;
+      margin: 0;
+      font-weight: 800;
+    }
+    header h2 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+    .content {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .leaders {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .leaders img {
+      width: 180px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 3px solid #0a9b4a;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      background: #fff;
+    }
+    .countdown {
+      font-size: 32px;
+      font-weight: 800;
+      margin: 20px 0;
+      color: #fefefe;
+    }
+    .message {
+      max-width: 700px;
+      background: rgba(0,0,0,0.45);
+      padding: 20px;
+      border-radius: 14px;
+      line-height: 1.8;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+    .date-box {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      font-size: 16px;
+      font-weight: 600;
+      background: rgba(0,0,0,0.45);
+      padding: 6px 12px;
+      border-radius: 8px;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+    }
+    @media(max-width:600px){
+      header h1 { font-size: 20px; }
+      header h2 { font-size: 14px; }
+      .leaders img { width: 140px; height: 180px; }
+      .countdown { font-size: 24px; }
+      .message { font-size: 16px; padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>مهند العصيمي</h1>
+    <h2>Muhannad Alosaimi</h2>
+  </header>
+
+  <section class="content">
+    <div class="leaders">
+      <img src="KING.JPG" alt="خادم الحرمين الشريفين" onerror="this.style.display='none'">
+      <img src="crown_prince.jpg" alt="ولي العهد" onerror="this.style.display='none'">
+    </div>
+    <div id="countdown" class="countdown">جاري التحميل...</div>
+    <div class="message">
+      <p>يعود اختيار يوم <strong>23 سبتمبر</strong> كيوم وطني إلى عام 1932م، حين أصدر الملك المؤسس عبدالعزيز آل سعود – رحمه الله – مرسومًا ملكيًا بتوحيد البلاد تحت اسم <strong>المملكة العربية السعودية</strong>. ومنذ ذلك الحين، أصبح هذا اليوم رمزًا للوحدة والاستقرار والهوية الوطنية.</p>
+    </div>
+  </section>
+
+  <div class="date-box" id="today-date"></div>
+
+  <script>
+    // عدّ تنازلي لليوم الوطني 23 سبتمبر
+    function updateCountdown(){
+      const now = new Date();
+      const year = now.getMonth() > 8 || (now.getMonth() === 8 && now.getDate() > 23) ? now.getFullYear()+1 : now.getFullYear();
+      const target = new Date(`${year}-09-23T00:00:00`);
+      const diff = target - now;
+      if(diff <= 0){
+        document.getElementById("countdown").innerText = "اليوم الوطني السعودي 🇸🇦";
+        return;
+      }
+      const days = Math.floor(diff/(1000*60*60*24));
+      const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+      const minutes = Math.floor((diff%(1000*60*60))/(1000*60));
+      const seconds = Math.floor((diff%(1000*60))/1000);
+      document.getElementById("countdown").innerText = `متبقي ${days} يوم ${hours} ساعة ${minutes} دقيقة ${seconds} ثانية`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // عرض تاريخ اليوم أسفل يسار
+    function updateToday(){
+      const today = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById("today-date").innerText = today.toLocaleDateString('ar-SA', options);
+    }
+    updateToday();
+  </script>
+</body>
+</html>
